@@ -1,6 +1,6 @@
 /**
- * Traditional Mangala Isai Audio Controller
- * Starts playback only after explicit user interaction (e.g., Open Invitation or Music Toggle).
+ * Wedding Music Controller — Vachindamma
+ * Starts playback only after explicit user interaction (Open Invitation or Music Toggle).
  */
 (function () {
   const audio = document.getElementById('bg-audio');
@@ -11,7 +11,7 @@
 
   let isPlaying = false;
   let fadeTimer = null;
-  const TARGET_VOLUME = 0.42;
+  const TARGET_VOLUME = 0.55;
 
   function setUIState(playing) {
     isPlaying = playing;
@@ -19,7 +19,7 @@
     toggleBtn.setAttribute('aria-pressed', String(playing));
     toggleBtn.setAttribute(
       'aria-label',
-      playing ? 'Pause traditional South Indian music' : 'Play traditional South Indian music'
+      playing ? 'Pause wedding background music' : 'Play wedding background music'
     );
     labelEl.textContent = playing ? 'Pause Music' : 'Play Music';
   }
@@ -44,12 +44,11 @@
   async function startMusic() {
     if (isPlaying) return;
     try {
-      audio.volume = 0.02;
+      audio.volume = 0.04;
       await audio.play();
       setUIState(true);
       fadeVolume(TARGET_VOLUME);
     } catch (_) {
-      // Browser blocked autoplay or audio unavailable; button remains ready for manual tap
       setUIState(false);
     }
   }
@@ -70,7 +69,6 @@
     }
   });
 
-  // Expose controlled start helper for the Open Invitation interaction
   window.ChettinadAudio = {
     startAfterInteraction: startMusic,
     pause: pauseMusic,
