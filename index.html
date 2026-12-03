@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Devi & Naresh — A Royal Reception</title
+  ><style>
+    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap");
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background: #f5eddd;
+      color: #482721;
+      text-align: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+    }
+    button,
+    a {
+      cursor: pointer;
+    }
+    button,
+    a.btn {
+      font:
+        500 10px Montserrat,
+        Arial;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 17px 25px;
+      border: 1px solid #bca16c;
+      background: #55252c;
+      color: #fff4db;
+      text-decoration: none;
+      display: inline-block;
+    }
+    h1,
+    h2,
+    p {
+      margin: 12px 0;
+    }
+    h1,
+    h2 {
+      font-weight: 400;
+    }
+    h2 {
+      font-size: clamp(40px, 8vw, 65px);
+      line-height: 1;
+    }
+    .script {
+      font-family: "Great Vibes", Georgia, cursive;
+    }
+    .small {
+      font:
+        500 10px Montserrat,
+        Arial;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .gold {
+      color: #a9874c;
+    }
+    .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: radial-gradient(ellipse at 50% 35%, #783d42, #32151e 80%);
+      color: #f7e5bd;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition:
+        opacity 1s,
+        visibility 1s;
+    }
+    .cover.open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .cover:before,
+    .cover:after {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border: 1px solid #b99a60;
+      pointer-events: none;
+    }
+    .cover:after {
+      inset: 23px;
+      border: 1px solid #b99a6044;
+    }
+    .coverinner {
+      position: relative;
+      width: min(90%, 440px);
+      padding: 80px 20px 55px;
+      border: 1px solid #b99a60;
+      border-radius: 48% 48% 0 0 / 30% 30% 0 0;
+      background: radial-gradient(ellipse, #ffffff09, transparent);
+      box-shadow: 0 0 0 8px #b99a6012;
+    }
+    .cover h1 {
+      font-size: clamp(65px, 15vw, 100px);
+      line-height: 0.95;
+      margin: 22px 0;
+    }
+    .cover button {
+      background: #e2c78e;
+      color: #49232b;
+      border-radius: 40px;
+      margin-top: 25px;
+    }
+    .motif {
+      font-size: 38px;
+      color: #c3a367;
+    }
+    .cover .motif {
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 65px 20px;
+      position: relative;
+      background: radial-gradient(ellipse at top, #fffaf0, #e9d7b8);
+    }
+    .arch {
+      width: min(100%, 560px);
+      border: 1px solid #aa884b;
+      border-radius: 48% 48% 0 0 / 27% 27% 0 0;
+      padding: 80px 20px 50px;
+      outline: 1px solid #bda16a;
+      outline-offset: 8px;
+      position: relative;
+    }
+    .arch h1 {
+      font-size: clamp(65px, 15vw, 110px);
+      line-height: 0.9;
+    }
+    .amp {
+      font-size: 35px;
+      color: #a9874c;
+    }
+    .orn {
+      display: block;
+      width: 180px;
+      height: 45px;
+      margin: 15px auto;
+      color: #a9874c;
+    }
+    .section {
+      padding: 85px 22px;
+      max-width: 760px;
+      margin: auto;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b89a61, transparent);
+      max-width: 320px;
+      margin: auto;
+    }
+    .dark {
+      background: #4c232b;
+      color: #f5e6c7;
+      position: relative;
+      padding: 75px 20px;
+    }
+    .dark:before,
+    .dark:after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      height: 1px;
+      background: #a9874c;
+      top: 12px;
+    }
+    .dark:after {
+      top: auto;
+      bottom: 12px;
+    }
+    .family {
+      font-size: clamp(23px, 5vw, 32px);
+      line-height: 1.3;
+    }
+    .count {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 35px auto;
+      max-width: 480px;
+    }
+    .count div {
+      flex: 1;
+      border: 1px solid #b99a6066;
+      padding: 15px 3px;
+    }
+    .count b {
+      display: block;
+      font-size: clamp(30px, 8vw, 48px);
+      font-weight: 400;
+    }
+    .count span {
+      font:
+        9px Montserrat,
+        Arial;
+      letter-spacing: 1px;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      max-width: 340px;
+      margin: 25px auto;
+      gap: 7px;
+      font-size: 19px;
+    }
+    .calendar span {
+      padding: 8px 0;
+    }
+    .calendar .day {
+      background: #632d36;
+      color: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px #b99a6066;
+    }
+    .venue {
+      border: 1px solid #b99a60;
+      padding: 35px 15px;
+      outline: 1px solid #b99a6055;
+      outline-offset: 6px;
+      margin: 30px auto;
+      max-width: 500px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition:
+        opacity 1s,
+        transform 1s;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: none;
+    }
+    .petal {
+      position: fixed;
+      z-index: 22;
+      pointer-events: none;
+      background: #c9a56c88;
+      width: 9px;
+      height: 16px;
+      border-radius: 80% 0 80% 0;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translate(70px, 110vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+    footer {
+      padding: 30px;
+      font-size: 16px;
+    }
+    .scroll {
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-top: 30px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <body>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="flourish" viewBox="0 0 180 45">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <path
+              d="M90 25C60 -5 50 45 15 22C45 35 55 0 90 25C125 0 135 35 165 22C130 45 120 -5 90 25Z"
+            />
+            <path d="M90 25Q65 5 90 2Q115 5 90 25Q75 40 90 43Q105 40 90 25" />
+            <path d="M0 25H20M160 25H180" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="cover" id="cover">
+      <div class="coverinner">
+        <div class="motif">❋</div>
+        <p class="small">Together with their families</p>
+        <h1 class="script">
+          Devi<br /><span class="amp">&amp;</span><br />Naresh
+        </h1>
+        <p class="small">07 • 02 • 2027</p>
+        <svg class="orn"><use href="#flourish" /></svg
+        ><button id="open">Open your invitation</button>
+      </div>
+    </div>
+    <main>
+      <section class="hero">
+        <div class="arch">
+          <div class="motif">❋</div>
+          <p class="small">The wedding reception of</p>
+          <h1 class="script">
+            Devi<br /><span class="amp">&amp;</span><br />Naresh
+          </h1>
+          <svg class="orn"><use href="#flourish" /></svg>
+          <p>Sunday, 7 February 2027</p>
+          <p class="small">Chennai • India</p>
+          <div class="scroll">SCROLL TO DISCOVER ↓</div>
+        </div>
+      </section>
+      <section class="section reveal">
+        <p class="small gold">With love & blessings</p>
+        <h2 class="script">Together with our families</h2>
+        <svg class="orn"><use href="#flourish" /></svg>
+        <p class="family">
+          Dr. G. Velmurugan &amp; Dr. V. Jayanthi<br /><i>and</i><br />Mr. N.
+          Sugumar &amp; Mrs. S. Kavitha
+        </p>
+        <p>
+          Cordially invite you and request the pleasure of your company with
+          family and friends on the occasion of the wedding reception of our
+          beloved
+        </p>
+        <h2 class="script">Dr. V. Devi Thriambiga</h2>
+        <p class="gold">❦</p>
+        <h2 class="script">Er. S. Naresh</h2>
+      </section>
+      <section class="dark">
+        <div class="reveal">
+          <p class="small">The celebration awaits</p>
+          <h2 class="script">Counting down to forever</h2>
+          <div class="count" id="count"></div>
+          <svg class="orn"><use href="#flourish" /></svg>
+        </div>
+      </section>
+      <section class="section reveal">
+        <p class="small gold">Save the date</p>
+        <h2 class="script">February 2027</h2>
+        <div class="calendar" id="cal"></div>
+        <p>Sunday, 7 February 2027<br />10:00 AM onwards</p>
+        <a
+          class="btn"
+          target="_blank"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Devi+and+Naresh+Wedding+Reception&dates=20270207T043000Z/20270207T073000Z&location=Perarignar+Anna+Marriage+Hall+Perambur+Chennai"
+          >Add to calendar</a
+        >
+      </section>
+      <div class="divider"></div>
+      <section class="section reveal">
+        <p class="small gold">Join us at</p>
+        <h2 class="script">The Venue</h2>
+        <div class="venue">
+          <div class="motif">⌖</div>
+          <h3>Perarignar Anna Marriage Hall</h3>
+          <p>
+            No. 18/202, GKM Colony Main Road,<br />Gandhi Nagar, Perambur,<br />Chennai
+            – 82.
+          </p>
+          <a
+            class="btn"
+            target="_blank"
+            href="https://www.google.com/maps/search/?api=1&query=Perarignar+Anna+Marriage+Hall+18%2F202+GKM+Colony+Main+Road+Perambur+Chennai"
+            >Get directions</a
+          >
+        </div>
+      </section>
+      <section class="dark">
+        <div class="reveal">
+          <svg class="orn"><use href="#flourish" /></svg>
+          <h2 class="script">Your presence is our joy</h2>
+          <p>We look forward to celebrating with you.</p>
+          <p class="script" style="font-size: 42px">Devi &amp; Naresh</p>
+          <button onclick="shareInvite()">Share invitation</button>
+        </div>
+      </section>
+      <footer>07 February 2027 · With love</footer>
+    </main>
+    <script>
+      document.body.style.overflow = "hidden";
+      document.getElementById("open").onclick = () => {
+        document.getElementById("cover").classList.add("open");
+        document.body.style.overflow = "";
+        for (let i = 0; i < 35; i++) {
+          let p = document.createElement("i");
+          p.className = "petal";
+          p.style.left = Math.random() * 100 + "vw";
+          p.style.top = "-20px";
+          p.style.animationDuration = 3 + Math.random() * 4 + "s";
+          p.style.animationDelay = Math.random() * 2 + "s";
+          document.body.append(p);
+          setTimeout(() => p.remove(), 9500);
+        }
+      };
+      let cal = document.getElementById("cal");
+      ["S", "M", "T", "W", "T", "F", "S", ""].forEach((x) => {
+        let s = document.createElement("span");
+        s.textContent = x;
+        cal.append(s);
+      });
+      for (let i = 1; i <= 28; i++) {
+        let s = document.createElement("span");
+        s.textContent = i;
+        if (i === 7) s.className = "day";
+        cal.append(s);
+      }
+      function tick() {
+        let n = Math.max(
+          0,
+          Math.floor(
+            (new Date("2027-02-07T10:00:00+05:30") - Date.now()) / 1000,
+          ),
+        );
+        document.getElementById("count").innerHTML = [
+          [Math.floor(n / 86400), "DAYS"],
+          [Math.floor(n / 3600) % 24, "HOURS"],
+          [Math.floor(n / 60) % 60, "MINS"],
+          [n % 60, "SECS"],
+        ]
+          .map(
+            ([v, l]) =>
+              `<div><b>${String(v).padStart(2, "0")}</b><span>${l}</span></div>`,
+          )
+          .join("");
+      }
+      tick();
+      setInterval(tick, 1000);
+      let observer = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("show");
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((e) => observer.observe(e));
+      function shareInvite() {
+        let text =
+          "Join us for Devi & Naresh’s wedding reception on 7 February 2027 at 10 AM, Perarignar Anna Marriage Hall, Perambur, Chennai.";
+        if (location.protocol.startsWith("http")) text += " " + location.href;
+        if (navigator.share) navigator.share({ text }).catch(() => {});
+        else
+          window.open(
+            "https://wa.me/?text=" + encodeURIComponent(text),
+            "_blank",
+          );
+      }
+    </script>
+  </body>
+</html>
