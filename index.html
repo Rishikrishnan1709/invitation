@@ -48,6 +48,25 @@
   <!-- Floating Petals Layer (ambient, reduced-motion safe) -->
   <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
 
+  <!-- Floating Background Music Control -->
+  <div class="music-dock" id="music-dock">
+    <button type="button" id="music-toggle" class="music-btn" aria-label="Play wedding background music" aria-pressed="false" title="Vachindamma — Wedding Song">
+      <span class="music-btn__ring" aria-hidden="true"></span>
+      <span class="music-btn__icon music-btn__icon--play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+        </svg>
+      </span>
+      <span class="music-btn__bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="music-btn__label" id="music-label">Play Music</span>
+    </button>
+    <audio id="bg-audio" preload="metadata" loop>
+      <source src="assets/Vachindamma.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
   <!-- =======================================================================
        1. OPENING SCREEN — GRAND CHETTINAD ENTRANCE
        ======================================================================= -->
@@ -651,6 +670,7 @@
   <!-- GSAP & ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/audio.js" defer></script>
   <script src="js/animations.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
