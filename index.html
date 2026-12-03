@@ -48,26 +48,6 @@
   <!-- Floating Petals Layer (ambient, reduced-motion safe) -->
   <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
 
-  <!-- Floating Background Music Control -->
-  <div class="music-dock" id="music-dock">
-    <button type="button" id="music-toggle" class="music-btn" aria-label="Play traditional South Indian instrumental music" aria-pressed="false" title="Mangala Isai — Traditional Veena &amp; Tanpura">
-      <span class="music-btn__ring" aria-hidden="true"></span>
-      <span class="music-btn__icon music-btn__icon--play" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
-        </svg>
-      </span>
-      <span class="music-btn__bars" aria-hidden="true">
-        <i></i><i></i><i></i><i></i>
-      </span>
-      <span class="music-btn__label" id="music-label">Play Music</span>
-    </button>
-    <audio id="bg-audio" preload="metadata" loop>
-      <!-- Replace assets/mangala-isai.wav with any licensed Nadaswaram / Thavil / Veena MP3 if desired -->
-      <source src="assets/mangala-isai.wav" type="audio/wav">
-    </audio>
-  </div>
-
   <!-- =======================================================================
        1. OPENING SCREEN — GRAND CHETTINAD ENTRANCE
        ======================================================================= -->
@@ -151,36 +131,36 @@
         <!-- Courtyard teaser glowing behind doors when opening -->
         <div class="portal-reveal-backdrop" aria-hidden="true"></div>
 
-        <!-- Left & Right 3D Swing Doors -->
-        <div class="door-leaf door-leaf--left" id="door-left" aria-hidden="true">
-          <img src="assets/door-left.webp" alt="" draggable="false">
-          <div class="door-edge-thickness"></div>
-        </div>
-        <div class="door-leaf door-leaf--right" id="door-right" aria-hidden="true">
-          <img src="assets/door-right.webp" alt="" draggable="false">
-          <div class="door-edge-thickness"></div>
-        </div>
-
-        <!-- Entrance Text Plaque & Interactive Button -->
-        <div class="entrance-plaque" id="entrance-plaque">
-          <div class="entrance-plaque__inner">
-            <span class="tamil-crest" lang="ta">திருமண வரவேற்பு அழைப்பிதழ்</span>
-            <p class="entrance-subtitle">Wedding Reception</p>
-            <h1 class="entrance-couple">Devi <span class="amp">&amp;</span> Naresh</h1>
-            <div class="ornate-rule ornate-rule--gold" aria-hidden="true">
-              <span></span>
-              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>
-              <span></span>
-            </div>
-            <p class="entrance-date">07 February 2027</p>
-            <button type="button" id="open-invitation-btn" class="btn-chettinad btn-chettinad--entrance">
-              <span class="btn-chettinad__shimmer" aria-hidden="true"></span>
-              <span class="btn-chettinad__text">Open Invitation</span>
-              <svg class="btn-chettinad__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7"/>
-              </svg>
-            </button>
+        <!-- Isolated 3D Perspective Plane for Carved Doors -->
+        <div class="portal-doors" aria-hidden="true">
+          <div class="door-leaf door-leaf--left" id="door-left">
+            <img src="assets/door-left.webp" alt="" draggable="false">
           </div>
+          <div class="door-leaf door-leaf--right" id="door-right">
+            <img src="assets/door-right.webp" alt="" draggable="false">
+          </div>
+        </div>
+      </div>
+
+      <!-- Entrance Text Plaque & Interactive Button (flat layer isolated from 3D doors) -->
+      <div class="entrance-plaque" id="entrance-plaque">
+        <div class="entrance-plaque__inner">
+          <span class="tamil-crest" lang="ta">திருமண வரவேற்பு அழைப்பிதழ்</span>
+          <p class="entrance-subtitle">Wedding Reception</p>
+          <h1 class="entrance-couple">Devi <span class="amp">&amp;</span> Naresh</h1>
+          <div class="ornate-rule ornate-rule--gold" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>
+            <span></span>
+          </div>
+          <p class="entrance-date">07 February 2027</p>
+          <button type="button" id="open-invitation-btn" class="btn-chettinad btn-chettinad--entrance">
+            <span class="btn-chettinad__shimmer" aria-hidden="true"></span>
+            <span class="btn-chettinad__text">Open Invitation</span>
+            <svg class="btn-chettinad__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -671,7 +651,6 @@
   <!-- GSAP & ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/audio.js" defer></script>
   <script src="js/animations.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
