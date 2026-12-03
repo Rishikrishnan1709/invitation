@@ -100,7 +100,7 @@ address {
   position: relative;
   width: 100%;
   height: 52px;
-  background-image: url('../assets/images/athangudi-tile.webp');
+  background-image: url('../assets/athangudi-tile.webp');
   background-size: 52px 52px;
   background-repeat: repeat-x;
   border-top: 3px solid var(--antique-gold);
@@ -420,7 +420,7 @@ address {
   right: -10%;
   bottom: -4%;
   height: 28dvh;
-  background-image: url('../assets/images/athangudi-tile.webp');
+  background-image: url('../assets/athangudi-tile.webp');
   background-size: 132px 132px;
   transform: perspective(600px) rotateX(58deg);
   transform-origin: bottom center;
@@ -583,7 +583,7 @@ address {
 .portal-reveal-backdrop {
   position: absolute;
   inset: 0;
-  background-image: url('../assets/images/courtyard-hero.webp');
+  background-image: url('../assets/courtyard-hero.webp');
   background-size: cover;
   background-position: center;
   opacity: 0.15;
@@ -1405,7 +1405,7 @@ address {
 .niche-tile-inlay {
   position: absolute;
   inset: 0;
-  background-image: url('../assets/images/athangudi-tile.webp');
+  background-image: url('../assets/athangudi-tile.webp');
   background-size: 92px 92px;
   opacity: 0.34;
 }
@@ -1672,7 +1672,7 @@ address {
   border-radius: 16px;
   padding: 12px;
   background-color: var(--kumkum-red);
-  background-image: url('../assets/images/athangudi-tile.webp');
+  background-image: url('../assets/athangudi-tile.webp');
   background-size: 96px 96px;
   border: 2.5px solid var(--antique-gold);
   box-shadow: var(--shadow-luxury);
