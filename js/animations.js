@@ -107,24 +107,22 @@
       gsap.registerPlugin(ScrollTrigger);
     }
 
-    // Hero staggered courtyard arrival
+    // Hero subtle settle without snapping opacity to 0 after crossfade
     if (heroMedallion) {
       gsap.from(heroMedallion, {
-        scale: 0.94,
-        opacity: 0,
-        duration: 1.0,
-        ease: 'power3.out'
+        y: 14,
+        scale: 0.985,
+        duration: 0.85,
+        ease: 'power2.out'
       });
     }
 
     if (heroStaggers.length) {
       gsap.from(heroStaggers, {
-        y: 26,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.14,
-        delay: 0.18,
-        ease: 'power3.out'
+        y: 12,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power2.out'
       });
     }
 
@@ -219,16 +217,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Grand 3D Door Opening Transition
+     4. Grand 3D Door Opening Transition (glitch-free & GPU composited)
      ------------------------------------------------------------------------ */
   function openInvitation() {
     if (hasOpened) return;
     hasOpened = true;
-
-    // Trigger Mangala Isai music gently after user interaction
-    if (window.ChettinadAudio) {
-      window.ChettinadAudio.startAfterInteraction();
-    }
 
     if (prefersReducedMotion || !window.gsap) {
       document.body.classList.remove('is-locked');
@@ -243,63 +236,73 @@
       onComplete: () => {
         document.body.classList.remove('is-locked');
         if (entrance) entrance.classList.add('is-opened');
-        initMainScrollExperience();
         if (window.ScrollTrigger) ScrollTrigger.refresh();
       }
     });
 
-    // Fade plaque away smoothly first
+    // 1. Fade & hide plaque completely BEFORE doors swing so 3D planes never intersect
     tl.to(plaque, {
       opacity: 0,
-      scale: 0.94,
-      duration: 0.5,
-      ease: 'power2.inOut'
+      scale: 0.95,
+      duration: 0.4,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        if (plaque) plaque.style.visibility = 'hidden';
+      }
     });
 
-    // Swing carved Burma teakwood doors open in 3D perspective
+    // 2. Swing carved Burma teakwood doors open cleanly to +/-88deg (zero backface pop)
     tl.to(
       doorLeft,
       {
-        rotateY: -108,
-        duration: 1.55,
-        ease: 'power3.inOut'
+        rotateY: -88,
+        duration: 1.35,
+        ease: 'power2.inOut',
+        force3D: true
       },
-      '-=0.1'
+      '-=0.05'
     );
 
     tl.to(
       doorRight,
       {
-        rotateY: 108,
-        duration: 1.55,
-        ease: 'power3.inOut'
+        rotateY: 88,
+        duration: 1.35,
+        ease: 'power2.inOut',
+        force3D: true
       },
       '<'
     );
 
-    // Subtle push-through into the glowing Chettinad courtyard
+    // 3. Reveal courtyard glow through the open doorway
     tl.to(
       '.portal-reveal-backdrop',
       {
-        opacity: 0.85,
-        scale: 1.06,
-        duration: 1.2,
+        opacity: 0.9,
+        duration: 1.0,
         ease: 'power2.out'
       },
-      '<'
+      '<0.15'
     );
 
+    // 4. Crossfade cleanly into the full Courtyard Hero without scaling fixed container
     tl.to(
       entrance,
       {
         opacity: 0,
-        scale: 1.04,
-        duration: 0.75,
-        ease: 'power2.inOut'
+        duration: 0.65,
+        ease: 'power2.inOut',
+        onStart: () => {
+          initMainScrollExperience();
+        }
       },
-      '-=0.45'
+      '-=0.35'
     );
+
+    tl.set(entrance, { visibility: 'hidden' });
   }
+
+  /* Update onComplete so initMainScrollExperience isn't called twice */
 
   if (openBtn) {
     openBtn.addEventListener('click', openInvitation);
