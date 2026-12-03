@@ -223,6 +223,10 @@
     if (hasOpened) return;
     hasOpened = true;
 
+    if (window.ChettinadAudio) {
+      window.ChettinadAudio.startAfterInteraction();
+    }
+
     if (prefersReducedMotion || !window.gsap) {
       document.body.classList.remove('is-locked');
       if (entrance) entrance.classList.add('is-opened');
