@@ -1249,7 +1249,7 @@ address {
   bottom: 0;
   height: 92%;
   width: auto;
-  z-index: 4;
+  z-index: 2;
   pointer-events: none;
   filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.65));
   display: none;
@@ -1257,16 +1257,16 @@ address {
 
 @media (min-width: 900px) {
   .mandap-pillar { display: block; }
-  .mandap-pillar--left { left: -24px; }
-  .mandap-pillar--right { right: -24px; transform: scaleX(-1); }
+  .mandap-pillar--left { left: -82px; }
+  .mandap-pillar--right { right: -82px; transform: scaleX(-1); }
 }
 
 .mandap-sanctum {
   position: relative;
-  z-index: 3;
-  max-width: 590px;
+  z-index: 4;
+  max-width: 540px;
   margin-inline: auto;
-  padding: clamp(3rem, 6vw, 4.2rem) clamp(1.4rem, 4vw, 3.2rem) clamp(2.4rem, 5vw, 3.2rem);
+  padding: clamp(3rem, 6vw, 4.2rem) clamp(1.4rem, 3.5vw, 3rem) clamp(2.4rem, 5vw, 3.2rem);
   text-align: center;
   border-radius: 210px 210px 18px 18px;
   background: radial-gradient(circle at 50% 35%, #FFF8E7 0%, var(--sandalwood-ivory) 74%, #F2DCAA 100%);
@@ -1346,9 +1346,12 @@ address {
 .mandap-hall {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(1.38rem, 2.5vw, 1.8rem);
+  font-size: clamp(1.22rem, 2.2vw, 1.56rem);
+  line-height: 1.28;
+  max-width: 360px;
+  text-wrap: balance;
   color: var(--ink-espresso);
-  margin: 0 0 0.45rem;
+  margin: 0 auto 0.55rem;
 }
 
 .mandap-address {
