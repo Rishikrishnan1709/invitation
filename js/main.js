@@ -113,7 +113,7 @@
         'UID:devi-naresh-reception-20270207@naresh-devi-invitation.vercel.app',
         'DTSTAMP:20261203T100000Z',
         'DTSTART;TZID=Asia/Kolkata:20270207T100000',
-        'SUMMARY:Wedding Reception — Devi & Naresh',
+        'SUMMARY:Wedding Reception — Devi Thriambiga & Naresh',
         'DESCRIPTION:Wedding Reception of Dr. V. Devi Thriambiga & Er. S. Naresh (Sunday, 7th February 2027, 10:00 AM onwards).',
         'LOCATION:Peraringnar Anna Thirumana Maligai (AC Hall), Jambulingam Main Road, Peravallur, Chennai – 600082.',
         'URL:' + INVITE_URL,
@@ -166,7 +166,7 @@
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
       const shareData = {
-        title: 'Devi & Naresh — Wedding Reception',
+        title: 'Devi Thriambiga & Naresh — Wedding Reception',
         text: 'Cordially inviting you to the Wedding Reception of Dr. V. Devi Thriambiga & Er. S. Naresh on Sunday, 7th February 2027 (10:00 AM onwards) at Peraringnar Anna Thirumana Maligai (AC Hall), Peravallur, Chennai.',
         url: INVITE_URL
       };
