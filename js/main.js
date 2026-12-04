@@ -115,7 +115,7 @@
         'DTSTART;TZID=Asia/Kolkata:20270207T100000',
         'SUMMARY:Wedding Reception — Devi & Naresh',
         'DESCRIPTION:Wedding Reception of Dr. V. Devi Thriambiga & Er. S. Naresh (Sunday, 7th February 2027, 10:00 AM onwards).',
-        'LOCATION:Perarignar Anna Marriage Hall, No. 18/202, GKM Colony Main Road, Gandhi Nagar, Perambur, Chennai – 600082.',
+        'LOCATION:Peraringnar Anna Thirumana Maligai (AC Hall), Jambulingam Main Road, Peravallur, Chennai – 600082.',
         'URL:' + INVITE_URL,
         'END:VEVENT',
         'END:VCALENDAR'
@@ -167,7 +167,7 @@
     shareBtn.addEventListener('click', async () => {
       const shareData = {
         title: 'Devi & Naresh — Wedding Reception',
-        text: 'Cordially inviting you to the Wedding Reception of Dr. V. Devi Thriambiga & Er. S. Naresh on Sunday, 7th February 2027 (10:00 AM onwards) at Perarignar Anna Marriage Hall, Chennai.',
+        text: 'Cordially inviting you to the Wedding Reception of Dr. V. Devi Thriambiga & Er. S. Naresh on Sunday, 7th February 2027 (10:00 AM onwards) at Peraringnar Anna Thirumana Maligai (AC Hall), Peravallur, Chennai.',
         url: INVITE_URL
       };
 
