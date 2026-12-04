@@ -1,5 +1,5 @@
 /**
- * Wedding Music Controller — Vachindamma
+ * Wedding Music Controller — Vachindamma2
  * Starts playback only after explicit user interaction (Open Invitation or Music Toggle).
  */
 (function () {
