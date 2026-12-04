@@ -684,11 +684,12 @@ address {
 .entrance-couple {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.15rem, 8.6vw, 3.75rem);
-  line-height: 1.08;
+  font-size: clamp(1.9rem, 6.4vw, 3.25rem);
+  line-height: 1.12;
   color: var(--turmeric-yellow);
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
-  word-spacing: 0.06em;
+  word-spacing: 0.05em;
+  text-wrap: balance;
   padding-inline: 0.2rem;
   margin: 0.15rem 0;
 }
@@ -873,12 +874,13 @@ address {
 .hero-couple-names {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(3.3rem, 8.2vw, 5.6rem);
-  line-height: 1.06;
+  font-size: clamp(2.35rem, 6.8vw, 4.6rem);
+  line-height: 1.1;
   color: var(--kumkum-red);
   text-shadow: 0 2px 0 rgba(198, 161, 91, 0.32);
   margin: 0.15rem 0;
-  word-spacing: 0.08em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
 }
 
 .hero-event-type {
@@ -935,7 +937,7 @@ address {
     padding-inline: 0.4rem;
   }
   .hero-couple-names {
-    font-size: clamp(2.65rem, 10vw, 5.6rem);
+    font-size: clamp(2.15rem, 8.2vw, 4.6rem);
   }
 }
 
@@ -1837,12 +1839,13 @@ address {
 .closing-couple {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.8rem, 6vw, 4.1rem);
-  line-height: 1.1;
+  font-size: clamp(2.25rem, 5.4vw, 3.7rem);
+  line-height: 1.14;
   color: var(--turmeric-yellow);
   text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
   margin: 0 0 1.75rem;
-  word-spacing: 0.08em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
 }
 
 .closing-actions {
